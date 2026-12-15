@@ -1,0 +1,19 @@
+# Notebook'ların import ettiği paketler (Colab'da çoğu hazır gelir)
+numpy
+pandas
+scipy
+scikit-learn
+scikit-survival
+lifelines
+pycox
+torchtuples
+torch
+xgboost
+lightgbm
+shap
+fairlearn
+matplotlib
+seaborn
+tqdm
+# Yalnızca 04 ve 07 (MIMIC-III BigQuery) için
+pandas-gbq
