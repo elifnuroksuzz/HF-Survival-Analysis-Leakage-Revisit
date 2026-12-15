@@ -1,8 +1,7 @@
 # Re-evaluating Heart Failure Survival: From Data Leakage to Robust Clinical Prognostics
 
-[](https://www.python.org/downloads/)
-[](https://opensource.org/licenses/MIT)
-[](https://colab.research.google.com/)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Colab](https://img.shields.io/badge/Run_on-Google_Colab-F9AB00?logo=googlecolab&logoColor=white)
 
 Bu çalışma, kalp yetmezliği (Heart Failure) sağkalım tahminleme çalışmalarındaki metodolojik boşlukları ele almaktadır. Proje, literatürde sıkça kullanılan Kaggle HF veri setindeki "time leakage" (zaman sızıntısı) sorununu kanıtlamakta ve geleneksel sınıflandırıcılar yerine **Survival Analysis (Sağkalım Analizi)** modellerinin gerekliliğini vurgulamaktadır.
 
@@ -17,7 +16,7 @@ Bu çalışma, kalp yetmezliği (Heart Failure) sağkalım tahminleme çalışma
 
 ## 📂 Proje Mimarisi
 
-Proje, bağımsız çalışabilen ve sonuçları otomatik olarak `/results/` klasörüne raporlayan 5 modüler notebook üzerine kurulmuştur:
+Proje, bağımsız çalışabilen ve sonuçları otomatik olarak `/results/` klasörüne raporlayan modüler notebook'lar üzerine kurulmuştur:
 
 | Notebook | Açıklama | Anahtar Çıktı |
 | :--- | :--- | :--- |
@@ -27,6 +26,7 @@ Proje, bağımsız çalışabilen ve sonuçları otomatik olarak `/results/` kla
 | **03\_Survival** | Sağkalım modellerinin (Cox, RSF, DeepSurv) eğitimi. | C-Index & KM Curves |
 | **04\_External\_Val** | MIMIC-III kohortu üzerinde dış doğrulama. | Generalization Gap |
 | **05\_XAI\_Fairness** | SHAP Interpretability ve Subgroup Fairness denetimi. | Feature Importance / Odds |
+| **07\_Calibration\_MIMIC** | MIMIC-III üzerinde hold-out kalibrasyon düzeltmesi (Platt + İzotonik); bağımsız çalışır. | Calibration Curves / Brier |
 
 -----
 
@@ -34,11 +34,12 @@ Proje, bağımsız çalışabilen ve sonuçları otomatik olarak `/results/` kla
 
 1.  Repoyu klonlayın:
     ```bash
-    git clone https://github.com/kullanici-adi/HF-Survival-Revisit.git
+    git clone https://github.com/elifnuroksuzz/HF-Survival-Analysis-Leakage-Revisit.git
+    cd HF-Survival-Analysis-Leakage-Revisit
     ```
 2.  Gerekli kütüphaneleri yükleyin:
     ```bash
-    pip install scikit-survival pycox lifelines shap fairlearn
+    pip install -r requirements.txt
     ```
 3.  **MIMIC-III Erişimi:** Notebook 04'ü çalıştırmak için PhysioNet üzerinden CITI sertifikasına ve MIMIC-III erişim iznine sahip olmanız gerekmektedir.
 
